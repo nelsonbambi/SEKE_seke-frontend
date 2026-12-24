@@ -5,6 +5,7 @@
 **Base de API:** `API-FRONTEND.md` + Edge Functions em produção (`iam-auth`, `iam-orders`, `storage`, `chat`, `iam-professional`, `posts`, `iam-feed`, etc.)  
 **Snapshot mobile observado:** `STREAM-SERVICES/Seke/app` (leitura apenas; a app pode evoluir noutra sessão)
 **Especificação visual detalhada (cards, listas, viewer):** [`SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md`](SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md) e [`PROMPT_HANDOFF_MOBILE_VISUAL.md`](PROMPT_HANDOFF_MOBILE_VISUAL.md)
+**Método seguro de imagens para mobile:** [`METODO_IMAGENS_SEGURAS_MOBILE.md`](METODO_IMAGENS_SEGURAS_MOBILE.md)
 
 > **Como usar este documento**  
 > Cada view tem um ID (`HOME-C`, `ORD-02`, `CHAT-02`, …). O objetivo não é copiar o layout desktop para o telemóvel: é garantir que **os mesmos fluxos, estados, ações, contratos e privacidade** são respeitados, com uma composição adaptada ao ecrã do telemóvel.  

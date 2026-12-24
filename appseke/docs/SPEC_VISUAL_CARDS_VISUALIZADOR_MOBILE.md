@@ -4,6 +4,7 @@
 **Fonte de verdade:** web `appseke`, ramo `feat/integracao-api-seke`, commit `e07ae8e`  
 **Para:** implementação mobile (React Native / Expo Router — snapshot `STREAM-SERVICES/Seke`)  
 **Documento irmão:** [`MAPA_UI_UX_WEB_MOBILE.md`](MAPA_UI_UX_WEB_MOBILE.md)
+**Método obrigatório de imagens:** [`METODO_IMAGENS_SEGURAS_MOBILE.md`](METODO_IMAGENS_SEGURAS_MOBILE.md)
 
 > Este documento descreve **como os cards se parecem, como se comportam e como a mídia é visualizada**. Os valores em px são os do web e correspondem a **dp/pt lógicos** no mobile (escala 1:1), salvo indicação de adaptação. Onde diz “adaptação mobile”, é uma regra para o ecrã do telemóvel; onde diz “valor web”, é o valor exato do código atual.
 

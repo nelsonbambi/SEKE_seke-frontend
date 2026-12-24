@@ -6,6 +6,7 @@ Contexto:
 - Ler primeiro, por completo:
   1. `appseke/docs/SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md`
   2. `appseke/docs/MAPA_UI_UX_WEB_MOBILE.md`
+  3. `appseke/docs/METODO_IMAGENS_SEGURAS_MOBILE.md`
 
 Objetivo:
 Aplicar no modelo mobile, com rigor visual e funcional, o sistema de cards, listas e visualização de mídia do web. O foco é o cartão de oportunidade com fotografias inclinadas, placa de categoria e imagem de destaque, as miniaturas de pedidos, o visualizador interno e as imagens privadas do chat. Respeitar o papel ativo: cliente = azul `#0064e0`; profissional = azul-noite + dourado (`#0b1220` / `#e1b866` escuro, `#f6f2e9` / `#86621a` claro), coerente com o guia.
@@ -17,6 +18,14 @@ Ler no código mobile antes de mexer:
 - `src/components/feature/VisualizadorImagem.tsx`, `app/conversa/[id].tsx`, `src/api/pedidos.ts`, `src/api/contracts.ts`, `src/api/mappers.ts`, `src/types/index.ts`
 
 Requisitos obrigatórios:
+0. **Método seguro de imagens (obrigatório, ler antes de programar)**
+   - Implementar a camada única `midiaProtegida` descrita em `METODO_IMAGENS_SEGURAS_MOBILE.md`: pedir bytes por `iam-orders?action=get-media` (pedidos) ou `chat?action=get-media` (chat) com `Authorization: Bearer`, através do `api` existente com `responseType: "arraybuffer"`; renovar token uma vez em `401`.
+   - Gravar apenas em `Paths.cache/seke-media/<escopo>-<mediaId>.<ext>` com `expo-file-system` (File/Directory/Paths; versões instaladas Expo 54) e devolver `file.uri` local ao `expo-image`/`VisualizadorImagem`.
+   - Cache de Promises por `${escopo}:${mediaId}` para deduplicar; limpar e apagar a pasta quando os tokens ficam `null` (logout/expiração/conta); proteção contra download que termina depois do logout.
+   - Nunca usar URL de Storage, `media_url`, `storage_path`, `href`, `<a>`, download, partilha, clipboard ou logs. Não usar `<Image source={{ uri: "…get-media…" }}>` (mesmo com header) — o método é ficheiro temporário local.
+   - No upload: `prepararImagem` (JPEG ≤1600, sem EXIF/GPS) também para o chat; pedido por `upload-service-media`, chat por `upload-chat-media` + `send-message { media_id }`; remover `upload-chat` legado e `media_url` do chat.
+   - Avatar, capa e posts continuam públicos; não misturar com mídia privada.
+
 1. **Tokens e tema**
    - Criar/ajustar paleta cliente/profissional × claro/escuro com os valores da spec §1.1.
    - Substituir o azul `#2563EB` do cliente por `#0064e0` e alinhar o acento profissional ao navy + dourado da spec.
