@@ -3,8 +3,8 @@
 **Versão:** 1.0 · 24 de dezembro de 2026  
 **Fonte de verdade:** web `appseke`, ramo `feat/integracao-api-seke`, commit `e07ae8e`  
 **Para:** implementação mobile (React Native / Expo Router — snapshot `STREAM-SERVICES/Seke`)  
-**Documento irmão:** [`MAPA_UI_UX_WEB_MOBILE.md`](MAPA_UI_UX_WEB_MOBILE.md)
-**Método obrigatório de imagens:** [`METODO_IMAGENS_SEGURAS_MOBILE.md`](METODO_IMAGENS_SEGURAS_MOBILE.md)
+**Documento de contexto:** [`01 — Mapa UI/UX web–mobile`](01-MAPA_UI_UX_WEB_MOBILE.md)
+**Método obrigatório de imagens:** [`03 — Método seguro de imagens`](03-METODO_IMAGENS_SEGURAS_MOBILE.md)
 
 > Este documento descreve **como os cards se parecem, como se comportam e como a mídia é visualizada**. Os valores em px são os do web e correspondem a **dp/pt lógicos** no mobile (escala 1:1), salvo indicação de adaptação. Onde diz “adaptação mobile”, é uma regra para o ecrã do telemóvel; onde diz “valor web”, é o valor exato do código atual.
 
@@ -525,6 +525,9 @@ Z-130  overlay fixo inset 0: bg black/95, text white, backdrop-blur-sm, flex-col
 
 ## 12. Prompt pronto para o novo chat mobile
 
-Copiar o conteúdo de [`PROMPT_HANDOFF_MOBILE_VISUAL.md`](PROMPT_HANDOFF_MOBILE_VISUAL.md) para o novo chat, e anexar/indicar os dois documentos:
-- `docs/SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md` (este)
-- `docs/MAPA_UI_UX_WEB_MOBILE.md` (mapa geral)
+No novo chat, apontar a pasta `docs/HANDOFF_MOBILE/` ou colar o conteúdo de
+[`README.md`](README.md). O agente deve ler, por esta ordem:
+- [`README.md`](README.md) (pedido inicial)
+- [`01-MAPA_UI_UX_WEB_MOBILE.md`](01-MAPA_UI_UX_WEB_MOBILE.md) (mapa geral)
+- [`02-SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md`](02-SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md) (este)
+- [`03-METODO_IMAGENS_SEGURAS_MOBILE.md`](03-METODO_IMAGENS_SEGURAS_MOBILE.md) (método seguro)

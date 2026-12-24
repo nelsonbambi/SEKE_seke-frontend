@@ -2,7 +2,7 @@
 
 **Versão:** 1.0 · 24 de dezembro de 2026  
 **Fonte de verdade:** web `appseke`, ramo `feat/integracao-api-seke`, commit `e07ae8e`  
-**Documentos relacionados:** [`MAPA_UI_UX_WEB_MOBILE.md`](MAPA_UI_UX_WEB_MOBILE.md) · [`SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md`](SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md) · [`PROMPT_HANDOFF_MOBILE_VISUAL.md`](PROMPT_HANDOFF_MOBILE_VISUAL.md)
+**Documentos relacionados:** [`README.md`](README.md) · [`01 — Mapa UI/UX web–mobile`](01-MAPA_UI_UX_WEB_MOBILE.md) · [`02 — Spec visual de cards e visualizador`](02-SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md)
 
 > **Objetivo:** o web já não mostra URLs de imagens privadas. As fotos de pedidos e as imagens do chat são lidas em bytes, com sessão, e entregues a um visualizador interno. O mobile tem de usar **o mesmo modelo de segurança**, com ficheiros temporários locais em vez de `blob:`.
 

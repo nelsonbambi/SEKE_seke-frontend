@@ -1,9 +1,8 @@
 # Integração com a API
 
-Para o mapa completo de UI/UX, interações, views e paridade web–mobile, ver
-[`docs/MAPA_UI_UX_WEB_MOBILE.md`](docs/MAPA_UI_UX_WEB_MOBILE.md).
-O método de leitura segura de imagens privadas no mobile está em
-[`docs/METODO_IMAGENS_SEGURAS_MOBILE.md`](docs/METODO_IMAGENS_SEGURAS_MOBILE.md).
+O pacote completo de instruções mobile está em
+[`docs/HANDOFF_MOBILE/`](docs/HANDOFF_MOBILE/README.md): começa no `README.md`
+e inclui o mapa UI/UX, a spec visual e o método seguro de imagens.
 
 O frontend chama diretamente as Supabase Edge Functions descritas em
 `API-FRONTEND.md` (repositório da API). Já não há rotas BFF em `app/api`, nem

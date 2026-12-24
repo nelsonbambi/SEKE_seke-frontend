@@ -1,12 +1,13 @@
-# Prompt de handoff — aplicação mobile da spec visual Seke
+# LEIA PRIMEIRO — Handoff de implementação mobile da Seke
 
 Contexto:
+- Esta pasta é o pacote completo de instruções: `appseke/docs/HANDOFF_MOBILE/`.
 - Repositório do site (referência de design e contratos): `C:/Users/nelso/Documents/FREELANCER_WORKS/CONSTIL/SEKE_seke-frontend/appseke`, ramo `feat/integracao-api-seke`, commit `e07ae8e`.
 - Repositório da app mobile: `C:/Users/nelso/Documents/FREELANCER_WORKS/STREAM-SERVICES/Seke` — usar o caminho real da máquina onde estiveres; não alterar o site.
-- Ler primeiro, por completo:
-  1. `appseke/docs/SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md`
-  2. `appseke/docs/MAPA_UI_UX_WEB_MOBILE.md`
-  3. `appseke/docs/METODO_IMAGENS_SEGURAS_MOBILE.md`
+- Ler primeiro, por completo, os ficheiros seguintes desta pasta, por esta ordem:
+  1. `01-MAPA_UI_UX_WEB_MOBILE.md` — visão geral, rotas, fluxos e contratos.
+  2. `02-SPEC_VISUAL_CARDS_VISUALIZADOR_MOBILE.md` — especificação visual de cards, listas e visualizador.
+  3. `03-METODO_IMAGENS_SEGURAS_MOBILE.md` — método obrigatório de imagens privadas.
 
 Objetivo:
 Aplicar no modelo mobile, com rigor visual e funcional, o sistema de cards, listas e visualização de mídia do web. O foco é o cartão de oportunidade com fotografias inclinadas, placa de categoria e imagem de destaque, as miniaturas de pedidos, o visualizador interno e as imagens privadas do chat. Respeitar o papel ativo: cliente = azul `#0064e0`; profissional = azul-noite + dourado (`#0b1220` / `#e1b866` escuro, `#f6f2e9` / `#86621a` claro), coerente com o guia.
@@ -19,7 +20,7 @@ Ler no código mobile antes de mexer:
 
 Requisitos obrigatórios:
 0. **Método seguro de imagens (obrigatório, ler antes de programar)**
-   - Implementar a camada única `midiaProtegida` descrita em `METODO_IMAGENS_SEGURAS_MOBILE.md`: pedir bytes por `iam-orders?action=get-media` (pedidos) ou `chat?action=get-media` (chat) com `Authorization: Bearer`, através do `api` existente com `responseType: "arraybuffer"`; renovar token uma vez em `401`.
+   - Implementar a camada única `midiaProtegida` descrita em `03-METODO_IMAGENS_SEGURAS_MOBILE.md`: pedir bytes por `iam-orders?action=get-media` (pedidos) ou `chat?action=get-media` (chat) com `Authorization: Bearer`, através do `api` existente com `responseType: "arraybuffer"`; renovar token uma vez em `401`.
    - Gravar apenas em `Paths.cache/seke-media/<escopo>-<mediaId>.<ext>` com `expo-file-system` (File/Directory/Paths; versões instaladas Expo 54) e devolver `file.uri` local ao `expo-image`/`VisualizadorImagem`.
    - Cache de Promises por `${escopo}:${mediaId}` para deduplicar; limpar e apagar a pasta quando os tokens ficam `null` (logout/expiração/conta); proteção contra download que termina depois do logout.
    - Nunca usar URL de Storage, `media_url`, `storage_path`, `href`, `<a>`, download, partilha, clipboard ou logs. Não usar `<Image source={{ uri: "…get-media…" }}>` (mesmo com header) — o método é ficheiro temporário local.
