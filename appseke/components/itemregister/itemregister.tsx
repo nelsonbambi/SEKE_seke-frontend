@@ -20,6 +20,7 @@ import { register } from "@/lib/auth-client"
 import { normalizePhone, validatePassword } from "@/lib/validation"
 import { lightTheme } from "@/style/light"
 import { startGoogleAuth } from "@/lib/google-auth-client"
+import { useIsSekeWebView } from "@/lib/use-app-webview"
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -35,6 +36,7 @@ function GoogleIcon({ className }: { className?: string }) {
 export function ItemRegister() {
   const router = useRouter()
   const toast = useToast()
+  const isWebView = useIsSekeWebView()
   const [fullName, setFullName] = useState("")
   const [email, setEmail] = useState("")
   const [phone, setPhone] = useState("")
@@ -258,22 +260,30 @@ export function ItemRegister() {
             {submitting ? "A criar a conta…" : "Continuar"}
           </Button>
 
-          <div className="relative w-full">
-            <div className="flex justify-center text-xs uppercase">
-              <span className="text-muted-foreground">ou</span>
-            </div>
-          </div>
+          {isWebView ? (
+            <p className="w-full rounded-xl border border-border bg-muted/50 px-3 py-2.5 text-center text-xs leading-relaxed text-muted-foreground">
+              Na aplicação Seke, crie a conta com o seu e-mail e palavra-passe.
+            </p>
+          ) : (
+            <>
+              <div className="relative w-full">
+                <div className="flex justify-center text-xs uppercase">
+                  <span className="text-muted-foreground">ou</span>
+                </div>
+              </div>
 
-          <Button
-            type="button"
-            variant="ghost"
-            className="w-full cursor-pointer h-10 gap-2 bg-muted/50 hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
-            onClick={handleGoogleSignUp}
-            disabled={!acceptedTerms || googleLoading || submitting}
-          >
-            <GoogleIcon className="h-5 w-5 shrink-0" />
-            {googleLoading ? "A entrar…" : "Entrar com Google"}
-          </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                className="w-full cursor-pointer h-10 gap-2 bg-muted/50 hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed"
+                onClick={handleGoogleSignUp}
+                disabled={!acceptedTerms || googleLoading || submitting}
+              >
+                <GoogleIcon className="h-5 w-5 shrink-0" />
+                {googleLoading ? "A entrar…" : "Entrar com Google"}
+              </Button>
+            </>
+          )}
 
           <p className="text-center text-sm">
             Já tens uma conta?{" "}

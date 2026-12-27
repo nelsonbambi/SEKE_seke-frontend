@@ -24,7 +24,7 @@ export default function TermosDeUsoPage() {
         Termos de Uso
       </h1>
       <p className="text-sm mb-8 text-muted-foreground">
-        Última atualização: junho de 2026
+        Última atualização: dezembro de 2026
       </p>
 
       <section className="space-y-4 text-sm leading-relaxed text-foreground">
@@ -54,8 +54,11 @@ export default function TermosDeUsoPage() {
 
         <h2 className="text-lg font-semibold pt-2">4. Conteúdo e conduta</h2>
         <p>
-          Não é permitido publicar conteúdo ofensivo, fraudulento ou que viole direitos de terceiros.
-          Reservamo-nos o direito de suspender ou encerrar contas que violem estas regras.
+          A Seke não tolera conteúdo ou comportamento abusivo. Não é permitido publicar conteúdo
+          ofensivo, discriminatório, assediante, sexualmente inadequado, fraudulento, spam ou que
+          viole direitos de terceiros. Pode denunciar publicações, mensagens ou utilizadores e
+          bloquear utilizadores abusivos directamente na aplicação. Analisamos as denúncias e
+          podemos remover conteúdo ou suspender/encerrar contas, conforme aplicável.
         </p>
 
         <h2 className="text-lg font-semibold pt-2">5. Limitação de responsabilidade</h2>

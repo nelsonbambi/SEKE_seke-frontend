@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Archive, ArchiveRestore, ArrowLeft, UserRound } from "lucide-react";
 
+import { ModerationMenu } from "@/components/moderation/moderation-menu";
 import { cn } from "@/lib/utils";
 import { buildDetalhesUserHref } from "@/lib/detalhes-user-href";
 import { resolveUserAvatarUrl, userAvatarSrcUnoptimized } from "@/lib/user-avatar";
@@ -93,6 +94,10 @@ export default function ChatConversationHeader({
           >
             <UserRound className="h-4 w-4" aria-hidden />
           </Link>
+        ) : null}
+
+        {participantId ? (
+          <ModerationMenu userId={participantId} userName={name} />
         ) : null}
 
         {onToggleArchive ? (

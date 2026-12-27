@@ -19,6 +19,7 @@ import { useToast } from "@/components/ui/toaster"
 import { lightTheme } from "@/style/light"
 import { login } from "@/lib/auth-client"
 import { startGoogleAuth } from "@/lib/google-auth-client"
+import { useIsSekeWebView } from "@/lib/use-app-webview"
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -39,6 +40,7 @@ const authFieldClass =
 export function ItemLogin() {
   const router = useRouter()
   const toast = useToast()
+  const isWebView = useIsSekeWebView()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [isLoading, setIsLoading] = useState(false)
@@ -158,21 +160,29 @@ export function ItemLogin() {
         </form>
       </CardContent>
       <CardFooter className="flex-col gap-2">
-        <div className="relative w-full my-4">
-          <div className="flex justify-center text-xs uppercase">
-            <span className="text-muted-foreground">ou</span>
-          </div>
-        </div>
-        <Button
-          type="button"
-          variant="ghost"
-          className="w-full cursor-pointer h-10 gap-2 bg-muted/50 hover:bg-muted"
-          onClick={handleGoogleSignIn}
-          disabled={isLoading}
-        >
-          <GoogleIcon className="h-5 w-5 shrink-0" />
-          Entrar com Google
-        </Button>
+        {isWebView ? (
+          <p className="w-full rounded-xl border border-border bg-muted/50 px-3 py-2.5 text-center text-xs leading-relaxed text-muted-foreground">
+            Na aplicação Seke, inicie sessão com o seu e-mail e palavra-passe.
+          </p>
+        ) : (
+          <>
+            <div className="relative w-full my-4">
+              <div className="flex justify-center text-xs uppercase">
+                <span className="text-muted-foreground">ou</span>
+              </div>
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              className="w-full cursor-pointer h-10 gap-2 bg-muted/50 hover:bg-muted"
+              onClick={handleGoogleSignIn}
+              disabled={isLoading}
+            >
+              <GoogleIcon className="h-5 w-5 shrink-0" />
+              Entrar com Google
+            </Button>
+          </>
+        )}
         <p className="mt-6">
           Ainda não tens uma conta?{" "}
           <Link href="/auth/register" className="text-primary">

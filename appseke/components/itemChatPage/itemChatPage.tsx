@@ -12,7 +12,6 @@ import { useViewerUserId } from "@/lib/viewer-user-id";
 import {
   getCityFromCoords,
   getClientGeolocation,
-  prefetchDeviceLocation,
 } from "@/lib/geolocation";
 import { playChatNotificationSound } from "@/lib/chat-notification-sound";
 import {
@@ -187,13 +186,6 @@ export default function ItemChatPage({
       await loadConversations("full");
     })();
   }, [isAuthenticated, authLoading, loadConversations]);
-
-  // Pré-aquece a localização ao abrir o chat: pede a permissão e resolve a
-  // cidade. O envio volta sempre a pedir a posição actual do dispositivo.
-  useEffect(() => {
-    if (!isAuthenticated || authLoading) return;
-    void prefetchDeviceLocation();
-  }, [isAuthenticated, authLoading]);
 
   // Actualização periódica (novas mensagens / contadores).
   useEffect(() => {

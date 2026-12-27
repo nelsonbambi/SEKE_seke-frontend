@@ -11,6 +11,7 @@ const FULL_HEIGHT_PAGES = ["/chat", "/profissional/mensagens"]
 const footerLinks = [
   { label: "Privacidade", href: "/politica-de-privacidade" },
   { label: "Termos", href: "/termos-de-uso" },
+  { label: "Eliminar conta", href: "/excluir-conta" },
 ]
 
 export function Footer() {

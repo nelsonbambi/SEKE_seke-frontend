@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { DeletePostConfirmDialog } from "@/components/delete-post-confirm-dialog/delete-post-confirm-dialog"
+import { ModerationMenu } from "@/components/moderation/moderation-menu"
 import { PostExpandableContent } from "@/components/post-expandable-content/post-expandable-content"
 import { PostMeatballMenu } from "@/components/post-meatball-menu/post-meatball-menu"
 import { PostMediaGallery } from "@/components/post-media-gallery/post-media-gallery"
@@ -102,6 +103,14 @@ export default function ItemPostProfissonal({
         </div>
         {isOwnPost ? (
           <PostMeatballMenu onDelete={() => setDeleteDialogOpen(true)} />
+        ) : user ? (
+          <ModerationMenu
+            userId={authorUserId}
+            userName={nome}
+            reportTargetType="post"
+            reportTargetId={postId}
+            reportTargetLabel="esta publicação"
+          />
         ) : null}
       </div>
 
