@@ -45,7 +45,7 @@ export function AccountDangerZone() {
         />
         <SettingsRow
           label="Eliminar conta"
-          hint="Desativa a conta e anonimiza o perfil. Não pode ser anulado."
+          hint="Elimina a conta, o perfil, o conteúdo e os ficheiros. Não pode ser anulado."
           onClick={() => setAction("delete")}
         />
       </div>
@@ -58,7 +58,7 @@ export function AccountDangerZone() {
         title={isDelete ? "Eliminar conta" : "Desativar conta"}
         description={
           isDelete
-            ? "A conta fica inacessível e o seu perfil é anonimizado. Alguns conteúdos e registos de segurança podem ser conservados conforme a Política de Privacidade. Esta ação é irreversível."
+            ? "O perfil, pedidos, propostas, mensagens, publicações e ficheiros associados são eliminados. Alguns registos técnicos mínimos de segurança podem ser conservados conforme a Política de Privacidade. Esta ação é irreversível."
             : "Deixa de conseguir entrar e não a consegue reativar sozinho: só um administrador o pode fazer."
         }
         confirmLabel={isDelete ? "Eliminar" : "Desativar"}

@@ -90,11 +90,13 @@ export default function ExcluirContaPage() {
                 perfil são anonimizados ou removidos.
               </li>
               <li>
-                O conteúdo associado ao serviço (por exemplo, pedidos, propostas, mensagens e
-                publicações) pode ser conservado de forma dissociada do perfil, para segurança,
-                prevenção de fraude e obrigações legais.
+                São eliminados o perfil profissional, pedidos, propostas, conversas, mensagens,
+                publicações, fotografias e restantes ficheiros associados à conta.
               </li>
-              <li>Os registos técnicos de segurança são eliminados ou anonimizados conforme os prazos da Política de Privacidade.</li>
+              <li>
+                Alguns registos técnicos mínimos de segurança podem ser conservados sem ligação
+                directa ao perfil, conforme os prazos da Política de Privacidade.
+              </li>
             </ul>
           </div>
         </div>

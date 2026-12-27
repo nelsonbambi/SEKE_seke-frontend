@@ -83,9 +83,9 @@ export default function PoliticaDePrivacidadePage() {
           .
         </p>
         <p>
-          A eliminação revoga as sessões e anonimiza o perfil (nome, e-mail, telefone, biografia,
-          fotografia e localização). Conteúdos como pedidos, propostas, mensagens, publicações e
-          registos técnicos de segurança podem ser conservados de forma dissociada do perfil para
+          A eliminação revoga as sessões e apaga o perfil, pedidos, propostas, conversas,
+          mensagens, publicações, fotografias e ficheiros associados à conta. Alguns registos
+          técnicos mínimos de segurança podem ser conservados sem ligação directa ao perfil para
           segurança, prevenção de fraude e cumprimento de obrigações legais. Para exercer os
           restantes direitos, utilize os canais oficiais da Seke.
         </p>
